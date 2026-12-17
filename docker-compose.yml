@@ -10,6 +10,37 @@ services:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U churn_user -d churn_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: churn_api
+    environment:
+      DB_USER: churn_user
+      DB_PASSWORD: churn_pass
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: churn_db
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  ui:
+    build: .
+    container_name: churn_ui
+    environment:
+      API_URL: http://api:5000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    command: ["streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
 
 volumes:
   pgdata:
