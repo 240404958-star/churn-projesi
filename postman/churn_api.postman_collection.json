@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Churn API",
+    "description": "Telekom musteri kaybi projesi - Flask API istekleri",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Saglik kontrolu",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test(\"Durum kodu 200\", function () {",
+        "    pm.response.to.have.status(200);",
+        "});"]}}],
+      "request": {
+        "method": "GET", "header": [],
+        "url": {"raw": "{{base_url}}/api/health", "host": ["{{base_url}}"], "path": ["api", "health"]},
+        "description": "API ve veritabani ayakta mi?"
+      }
+    },
+    {
+      "name": "Model egitimleri",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test(\"Durum kodu 200\", function () {",
+        "    pm.response.to.have.status(200);",
+        "});"]}}],
+      "request": {
+        "method": "GET", "header": [],
+        "url": {"raw": "{{base_url}}/api/model-runs", "host": ["{{base_url}}"], "path": ["api", "model-runs"]},
+        "description": "model_runs tablosu"
+      }
+    },
+    {
+      "name": "Sozlesmeye gore ayrilma",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test(\"Durum kodu 200\", function () {",
+        "    pm.response.to.have.status(200);",
+        "});"]}}],
+      "request": {
+        "method": "GET", "header": [],
+        "url": {"raw": "{{base_url}}/api/stats/contract?model=LogisticRegression", "host": ["{{base_url}}"],
+                "path": ["api", "stats", "contract"],
+                "query": [{"key": "model", "value": "LogisticRegression"}]}
+      }
+    },
+    {
+      "name": "En riskli 10 musteri",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test(\"Durum kodu 200\", function () {",
+        "    pm.response.to.have.status(200);",
+        "});"]}}],
+      "request": {
+        "method": "GET", "header": [],
+        "url": {"raw": "{{base_url}}/api/predictions/top-risk?model=LogisticRegression&limit=10", "host": ["{{base_url}}"],
+                "path": ["api", "predictions", "top-risk"],
+                "query": [{"key": "model", "value": "LogisticRegression"}, {"key": "limit", "value": "10"}]}
+      }
+    },
+    {
+      "name": "Musteri listesi",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test(\"Durum kodu 200\", function () {",
+        "    pm.response.to.have.status(200);",
+        "});"]}}],
+      "request": {
+        "method": "GET", "header": [],
+        "url": {"raw": "{{base_url}}/api/customers", "host": ["{{base_url}}"], "path": ["api", "customers"]}
+      }
+    },
+    {
+      "name": "Musteri detayi",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test(\"Durum kodu 200\", function () {",
+        "    pm.response.to.have.status(200);",
+        "});"]}}],
+      "request": {
+        "method": "GET", "header": [],
+        "url": {"raw": "{{base_url}}/api/customers/7590-VHVEG?model=LogisticRegression", "host": ["{{base_url}}"],
+                "path": ["api", "customers", "7590-VHVEG"],
+                "query": [{"key": "model", "value": "LogisticRegression"}]}
+      }
+    },
+    {
+      "name": "Olmayan musteri (404)",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test(\"Durum kodu 404\", function () {",
+        "    pm.response.to.have.status(404);",
+        "});"]}}],
+      "request": {
+        "method": "GET", "header": [],
+        "url": {"raw": "{{base_url}}/api/customers/YOK", "host": ["{{base_url}}"], "path": ["api", "customers", "YOK"]}
+      }
+    },
+    {
+      "name": "Modeli egit",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test(\"Durum kodu 201\", function () {",
+        "    pm.response.to.have.status(201);",
+        "});"]}}],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "{{base_url}}/api/train", "host": ["{{base_url}}"], "path": ["api", "train"]},
+        "body": {"mode": "raw", "raw": "{\"model\": \"LogisticRegression\"}", "options": {"raw": {"language": "json"}}}
+      }
+    },
+    {
+      "name": "Bilinmeyen model (400)",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+        "pm.test(\"Durum kodu 400\", function () {",
+        "    pm.response.to.have.status(400);",
+        "});"]}}],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "{{base_url}}/api/train", "host": ["{{base_url}}"], "path": ["api", "train"]},
+        "body": {"mode": "raw", "raw": "{\"model\": \"XGBoost\"}", "options": {"raw": {"language": "json"}}}
+      }
+    }
+  ],
+  "variable": [{"key": "base_url", "value": "http://localhost:5000"}]
+}
